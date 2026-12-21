@@ -4,75 +4,401 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tech Expert - IT Solutions</title>
+    <title>Tech Expert | Cloud & DevOps Solutions</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
+    <!-- Navigation -->
     <header>
         <nav>
-            <h2>Tech Expert</h2>
-            <div class="nav-links">
+            <a href="#home" class="logo">Tech<span>Expert</span></a>
+
+            <div class="nav-links" id="navLinks">
                 <a href="#home">Home</a>
                 <a href="#services">Services</a>
-                <a href="#about">About</a>
+                <a href="#pipeline">CI/CD</a>
+                <a href="#technologies">Technologies</a>
+                <a href="#status">Status</a>
                 <a href="#contact">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button id="themeToggle" aria-label="Change theme">☀️</button>
+                <button id="menuToggle" aria-label="Toggle menu">☰</button>
             </div>
         </nav>
     </header>
 
+    <!-- Hero Section -->
     <section id="home" class="hero">
-        <h1>Build. Automate. Deploy.</h1>
-        <p>Transform your business with modern cloud and DevOps solutions.</p>
-        <button onclick="exploreServices()">Explore Services</button>
+        <span class="hero-label">NEXT GENERATION IT SOLUTIONS</span>
+
+        <h1>Build. Automate.<br><span>Deploy. Scale.</span></h1>
+
+        <p>
+            Transform your infrastructure with modern cloud computing,
+            DevOps automation and secure deployment solutions.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#services" class="btn primary">Explore Services</a>
+            <a href="#pipeline" class="btn secondary">View CI/CD Pipeline</a>
+        </div>
     </section>
 
-    <section id="services" class="services">
-        <h2>Our Services</h2>
+    <!-- Statistics -->
+    <section class="statistics">
+        <div class="stat">
+            <h2 class="counter" data-target="6">0</h2>
+            <p>Core Services</p>
+        </div>
+
+        <div class="stat">
+            <h2 class="counter" data-target="8">0</h2>
+            <p>Technologies</p>
+        </div>
+
+        <div class="stat">
+            <h2 class="counter" data-target="4">0</h2>
+            <p>Pipeline Stages</p>
+        </div>
+
+        <div class="stat">
+            <h2 class="counter" data-target="1">0</h2>
+            <p>AWS Server</p>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-description">
+            Modern solutions for reliable and scalable infrastructure.
+        </p>
 
         <div class="service-container">
 
             <div class="service-card">
+                <div class="service-icon">☁️</div>
                 <h3>Cloud Computing</h3>
-                <p>Scalable and reliable AWS cloud infrastructure.</p>
+                <p>Scalable AWS infrastructure and cloud deployment solutions.</p>
             </div>
 
             <div class="service-card">
+                <div class="service-icon">⚙️</div>
                 <h3>DevOps Automation</h3>
                 <p>Automated CI/CD pipelines using Jenkins and GitHub.</p>
             </div>
 
             <div class="service-card">
+                <div class="service-icon">🐳</div>
                 <h3>Containerization</h3>
-                <p>Build and deploy applications using Docker.</p>
+                <p>Build, package and deploy applications using Docker.</p>
             </div>
 
             <div class="service-card">
-                <h3>Linux Administration</h3>
-                <p>Secure and efficient Linux server management.</p>
+                <div class="service-icon">☸️</div>
+                <h3>Kubernetes</h3>
+                <p>Container orchestration, scaling and workload management.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏗️</div>
+                <h3>Infrastructure as Code</h3>
+                <p>Automated infrastructure provisioning using Terraform.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔐</div>
+                <h3>DevSecOps</h3>
+                <p>Integrate security practices into the development lifecycle.</p>
             </div>
 
         </div>
     </section>
 
-    <section id="about" class="about">
-        <h2>About Us</h2>
-        <p>Tech Expert delivers modern technology solutions through cloud computing, automation and continuous deployment.</p>
+    <!-- CI/CD Pipeline -->
+    <section id="pipeline" class="section pipeline-section">
+
+        <h2 class="section-title">Our CI/CD Pipeline</h2>
+
+        <p class="section-description">
+            Click on each stage to understand how our deployment works.
+        </p>
+
+        <div class="pipeline-flow">
+
+            <button class="pipeline-step" data-stage="checkout">
+                <span>📥</span>
+                <strong>Checkout</strong>
+                <small>GitHub</small>
+            </button>
+
+            <span class="pipeline-arrow">→</span>
+
+            <button class="pipeline-step" data-stage="build">
+                <span>📦</span>
+                <strong>Build</strong>
+                <small>Docker Image</small>
+            </button>
+
+            <span class="pipeline-arrow">→</span>
+
+            <button class="pipeline-step" data-stage="deploy">
+                <span>🚀</span>
+                <strong>Deploy</strong>
+                <small>Docker Container</small>
+            </button>
+
+            <span class="pipeline-arrow">→</span>
+
+            <button class="pipeline-step" data-stage="verify">
+                <span>✅</span>
+                <strong>Verify</strong>
+                <small>HTTP Check</small>
+            </button>
+
+        </div>
+
+        <div id="pipelineDetails" class="pipeline-details" aria-live="polite">
+            Select a pipeline stage to view its details.
+        </div>
+
     </section>
 
-    <section id="contact" class="contact">
-        <h2>Contact Us</h2>
-        <p>Ready to transform your infrastructure?</p>
-        <button onclick="contactUs()">Get in Touch</button>
+    <!-- Technology Stack -->
+    <section id="technologies" class="section">
+
+        <h2 class="section-title">Technology Stack</h2>
+
+        <p class="section-description">
+            Technologies used in our project and future learning roadmap.
+        </p>
+
+        <div class="technology-container">
+
+            <div class="technology-card">
+                <h3>Git</h3>
+                <p>Version Control</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>GitHub</h3>
+                <p>Source Code Management</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>Jenkins</h3>
+                <p>CI/CD Automation</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>Docker</h3>
+                <p>Containerization</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>AWS</h3>
+                <p>Cloud Infrastructure</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>Linux</h3>
+                <p>Operating System</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>Kubernetes</h3>
+                <p>Learning Roadmap</p>
+            </div>
+
+            <div class="technology-card">
+                <h3>Terraform</h3>
+                <p>Learning Roadmap</p>
+            </div>
+
+        </div>
     </section>
 
+    <!-- Deployment Status -->
+    <section id="status" class="section status-section">
+
+        <h2 class="section-title">Deployment Dashboard</h2>
+
+        <p class="section-description">
+            Application deployment and availability information.
+        </p>
+
+        <div class="status-container">
+
+            <div class="status-card">
+                <h3>Application Status</h3>
+                <p id="appStatus" class="status-value">Checking...</p>
+            </div>
+
+            <div class="status-card">
+                <h3>Application Version</h3>
+                <p class="status-value">3.0</p>
+            </div>
+
+            <div class="status-card">
+                <h3>Environment</h3>
+                <p class="status-value">Demo</p>
+            </div>
+
+            <div class="status-card">
+                <h3>Web Server</h3>
+                <p class="status-value">Nginx</p>
+            </div>
+
+            <div class="status-card">
+                <h3>Infrastructure</h3>
+                <p class="status-value">AWS EC2</p>
+            </div>
+
+            <div class="status-card">
+                <h3>Deployment Platform</h3>
+                <p class="status-value">Docker</p>
+            </div>
+
+        </div>
+
+        <button id="refreshStatus" class="btn primary">
+            Refresh Application Status
+        </button>
+
+        <p id="lastChecked"></p>
+
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+
+        <h2 class="section-title">Frequently Asked Questions</h2>
+
+        <div class="faq-container">
+
+            <details>
+                <summary>What is DevOps?</summary>
+                <p>
+                    DevOps combines development and operations practices
+                    to improve software delivery through collaboration
+                    and automation.
+                </p>
+            </details>
+
+            <details>
+                <summary>What is CI/CD?</summary>
+                <p>
+                    Continuous Integration and Continuous Delivery or
+                    Deployment automate software integration, testing
+                    and release processes.
+                </p>
+            </details>
+
+            <details>
+                <summary>How is this website deployed?</summary>
+                <p>
+                    Jenkins retrieves source code from GitHub, builds a
+                    Docker image, deploys a container and verifies the
+                    website using an HTTP request.
+                </p>
+            </details>
+
+            <details>
+                <summary>Why are we using Docker?</summary>
+                <p>
+                    Docker packages applications and their runtime
+                    requirements into portable container images.
+                </p>
+            </details>
+
+            <details>
+                <summary>What happens when source code changes?</summary>
+                <p>
+                    A configured GitHub webhook notifies Jenkins,
+                    which checks for changes and triggers the CI/CD pipeline.
+                </p>
+            </details>
+
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="section contact-section">
+
+        <h2 class="section-title">Contact Us</h2>
+
+        <p class="section-description">
+            Explore our technology solutions using this demo enquiry form.
+        </p>
+
+        <form id="contactForm" class="contact-form">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label for="service">Select Service</label>
+
+            <select id="service" required>
+                <option value="">Choose a service</option>
+                <option>Cloud Computing</option>
+                <option>DevOps Automation</option>
+                <option>Docker</option>
+                <option>Kubernetes</option>
+                <option>Terraform</option>
+                <option>DevSecOps</option>
+            </select>
+
+            <label for="message">Message</label>
+
+            <textarea id="message" rows="5"
+                      placeholder="Enter your requirements"
+                      required></textarea>
+
+            <button type="submit" class="btn primary">
+                Validate Enquiry
+            </button>
+
+            <p id="formMessage" aria-live="polite"></p>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
     <footer>
-        <p>Tech Expert | AWS + Jenkins + Docker</p>
-        <p>Application Version: 1.0</p>
+
+        <h2>Tech Expert</h2>
+
+        <p>Build smarter. Deploy faster. Scale securely.</p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#pipeline">CI/CD</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <p>Powered by AWS + GitHub + Jenkins + Docker</p>
+
+        <p>Application Version: 3.0</p>
+
+        <p>&copy; 2026 Tech Expert. All rights reserved.</p>
+
     </footer>
+
+    <button id="backToTop" aria-label="Back to top">↑</button>
 
     <script src="script.js"></script>
 
 </body>
 </html>
+
