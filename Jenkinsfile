@@ -38,7 +38,7 @@ pipeline {
                     docker run -d \
                     --name $CONTAINER_NAME \
                     --restart unless-stopped \
-                    -p 8081:80 \
+                    -p 80:80 \
                     $IMAGE_NAME:$IMAGE_TAG
                 '''
             }
@@ -48,7 +48,7 @@ pipeline {
             steps {
                 sh '''
                     docker ps
-                    curl -f --retry 5 --retry-connrefused --retry-delay 2 http://localhost:8081
+                    curl -f --retry 5 --retry-connrefused --retry-delay 2 http://localhost:80
                 '''
             }
         }
